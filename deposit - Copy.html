@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Plus Game - Deposit</title>
+  <link rel="stylesheet" href="css/deposit.css" />
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f172a">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header Card -->
+    <header class="header-card">
+      <div class="header-row">
+        <div>
+          <div class="brand-title">
+            <span class="gold-text">CAPITAL</span> <span class="cyan-text">PLUS GAME</span>
+          </div>
+          <div class="page-subtitle">Deposit · Telebirr Verification</div>
+        </div>
+        <a href="dashboard.html" class="back-btn">← Dashboard</a>
+      </div>
+    </header>
+
+    <!-- Official Agent Card -->
+    <section class="agent-card">
+      <div class="agent-badge">OFFICIAL TELEBIRR AGENT</div>
+      <div class="agent-row">
+        <div>
+          <div class="agent-name">Daniel</div>
+          <div id="agentPhoneText" class="agent-phone">0996865665</div>
+        </div>
+        <button id="copyPhoneBtn" type="button" class="copy-btn">Copy Number</button>
+      </div>
+      <p class="agent-note">
+        Send your deposit amount via Telebirr to <strong>0996865665 (Daniel)</strong>, then submit the amount and receipt screenshot below for admin approval.
+      </p>
+    </section>
+
+    <!-- Deposit Form Card -->
+    <main class="deposit-card">
+      <h1 class="form-title">Submit Deposit Request</h1>
+      <p class="form-subtitle">Enter the amount you sent in Birr and attach your Telebirr receipt image.</p>
+
+      <div id="depositErrorBox" class="error-box hidden" role="alert"></div>
+      <div id="depositSuccessBox" class="success-box hidden"></div>
+
+      <form id="depositForm" novalidate>
+        <div class="field-group">
+          <label for="depositAmount">Deposit Amount (Birr)</label>
+          <input id="depositAmount" type="number" min="1" step="any" placeholder="e.g. 200" required />
+        </div>
+
+        <div class="quick-chips">
+          <button type="button" class="amt-chip" data-amount="100">100 Birr</button>
+          <button type="button" class="amt-chip" data-amount="200">200 Birr</button>
+          <button type="button" class="amt-chip" data-amount="500">500 Birr</button>
+          <button type="button" class="amt-chip" data-amount="1000">1,000 Birr</button>
+          <button type="button" class="amt-chip" data-amount="2000">2,000 Birr</button>
+        </div>
+
+        <div class="field-group">
+          <label for="receiptFile">Telebirr Receipt Photo</label>
+          <input id="receiptFile" type="file" accept="image/*" required />
+          <div id="receiptNameText" class="file-hint">No receipt image selected yet</div>
+        </div>
+
+        <div id="receiptPreviewBox" class="preview-box hidden">
+          <img id="receiptPreviewImg" class="preview-img" alt="Telebirr receipt preview" />
+        </div>
+
+        <button type="submit" class="btn-submit-deposit">Submit Deposit Request</button>
+      </form>
+    </main>
+
+    <!-- Player Deposit History -->
+    <section class="history-card">
+      <div class="history-title">Your Deposit Requests</div>
+      <div id="depositHistoryList" class="history-list">
+        <div class="empty-history">No deposit requests submitted yet.</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/deposit.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then((reg) => console.log('Service Worker registered:', reg.scope))
+        .catch((err) => console.error('Service Worker error:', err));
+    });
+  }
+</script>
+</body>
+</html>

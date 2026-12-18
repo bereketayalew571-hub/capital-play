@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Plus Game - Withdraw</title>
+  <link rel="stylesheet" href="css/withdraw.css" />
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f172a">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header Card -->
+    <header class="header-card">
+      <div class="header-row">
+        <div>
+          <div class="brand-title">
+            <span class="gold-text">CAPITAL</span> <span class="cyan-text">PLUS GAME</span>
+          </div>
+          <div class="page-subtitle">Withdraw · Telebirr Payout</div>
+        </div>
+        <a href="dashboard.html" class="back-btn">← Dashboard</a>
+      </div>
+    </header>
+
+    <!-- Available Balance Banner -->
+    <section class="balance-card">
+      <div class="balance-label">AVAILABLE FOR WITHDRAWAL</div>
+      <div id="withdrawAvailableAmount" class="balance-value">0.00 Birr</div>
+      <p class="balance-note">
+        Payouts are sent to your Telebirr number after admin verification.
+      </p>
+    </section>
+
+    <!-- Withdraw Form Card -->
+    <main class="withdraw-card">
+      <h1 class="form-title">Request Withdrawal</h1>
+      <p class="form-subtitle">Enter your Telebirr number and the amount in Birr you want to withdraw.</p>
+
+      <div id="withdrawErrorBox" class="error-box hidden" role="alert"></div>
+      <div id="withdrawSuccessBox" class="success-box hidden"></div>
+
+      <form id="withdrawForm" novalidate>
+        <div class="field-group">
+          <label for="telebirrPhone">Your Telebirr Phone Number</label>
+          <input id="telebirrPhone" type="tel" placeholder="e.g. 0912345678" required />
+        </div>
+
+        <div class="field-group">
+          <label for="withdrawAmount">Withdrawal Amount (Birr)</label>
+          <input id="withdrawAmount" type="number" min="1" step="any" placeholder="Enter amount in Birr" required />
+        </div>
+
+        <div class="quick-chips">
+          <button type="button" class="w-chip" data-percent="0.25">25%</button>
+          <button type="button" class="w-chip" data-percent="0.5">50%</button>
+          <button type="button" class="w-chip" data-percent="1">Max (100%)</button>
+        </div>
+
+        <button type="submit" class="btn-submit-withdraw">Submit Withdrawal Request</button>
+      </form>
+    </main>
+
+    <!-- Withdrawal History Card -->
+    <section class="history-card">
+      <div class="history-title">Your Withdrawal Requests</div>
+      <div id="withdrawHistoryList" class="history-list">
+        <div class="empty-history">No withdrawal requests submitted yet.</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/withdraw.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then((reg) => console.log('Service Worker registered:', reg.scope))
+        .catch((err) => console.error('Service Worker error:', err));
+    });
+  }
+</script>
+</body>
+</html>

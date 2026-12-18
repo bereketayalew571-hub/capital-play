@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Plus Game - Page 3</title>
+  <link rel="stylesheet" href="css/page3.css" />
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f172a">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header Card -->
+    <header class="header-card">
+      <div class="header-row">
+        <div>
+          <div class="brand-title">
+            <span class="gold-text">CAPITAL</span> <span class="cyan-text">PLUS GAME</span>
+          </div>
+          <div class="page-subtitle">Page 3 · Account Access</div>
+        </div>
+        <a href="page2.html" class="back-btn">← Page 2</a>
+      </div>
+    </header>
+
+    <!-- Auth Card -->
+    <main class="auth-card">
+      <div class="mode-switch">
+        <button id="signInTabBtn" type="button" class="tab-btn active-signin">Sign In</button>
+        <button id="createTabBtn" type="button" class="tab-btn">Create Account</button>
+      </div>
+
+      <div id="authErrorBox" class="error-box hidden" role="alert"></div>
+      <div id="authSuccessBox" class="success-box hidden"></div>
+
+      <!-- Quick Return Notice for Saved Account -->
+      <div id="savedAccountBox" class="saved-box hidden">
+        <div class="saved-title">Saved Player Session Found</div>
+        <p id="savedAccountText" class="saved-text"></p>
+        <button id="continueDashboardBtn" type="button" class="btn-continue-dash">
+          Continue to Dashboard
+        </button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="signInForm" class="auth-form" novalidate>
+        <h1 class="form-title">Sign In</h1>
+        <p class="form-subtitle">Enter your email and password to access your player dashboard.</p>
+
+        <div class="field-group">
+          <label for="signInEmail">Email</label>
+          <input id="signInEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="field-group">
+          <label for="signInPassword">Password</label>
+          <div class="password-row">
+            <input id="signInPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+            <button id="toggleSignInPassBtn" type="button" class="toggle-pass-btn">Show</button>
+          </div>
+          <div id="signInPassStatus" class="pass-status">Status: waiting for password input</div>
+        </div>
+
+        <div class="remember-row">
+          <input id="rememberCredentials" type="checkbox" checked />
+          <label for="rememberCredentials" class="remember-label">Remember email &amp; password for quick sign-in</label>
+        </div>
+
+        <button type="submit" class="btn-submit-signin">Sign In</button>
+      </form>
+
+      <!-- Create Account Form -->
+      <form id="createAccountForm" class="auth-form hidden" novalidate>
+        <h1 class="form-title">Create Account</h1>
+        <p class="form-subtitle">Register with your name, email, and password. Your starting balance is 0.00 Birr.</p>
+
+        <div class="field-group">
+          <label for="createName">Full Name</label>
+          <input id="createName" type="text" placeholder="Enter your full name" autocomplete="name" required />
+        </div>
+
+        <div class="field-group">
+          <label for="createEmail">Email</label>
+          <input id="createEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="field-group">
+          <label for="createPassword">Password</label>
+          <div class="password-row">
+            <input id="createPassword" type="password" placeholder="At least 6 characters" autocomplete="new-password" required />
+            <button id="toggleCreatePassBtn" type="button" class="toggle-pass-btn">Show</button>
+          </div>
+          <div id="createPassStatus" class="pass-status">Status: enter at least 6 characters</div>
+        </div>
+
+        <button type="submit" class="btn-submit-create">Create Account</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="js/page3.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then((reg) => console.log('Service Worker registered:', reg.scope))
+        .catch((err) => console.error('Service Worker error:', err));
+    });
+  }
+</script>
+</body>
+</html>

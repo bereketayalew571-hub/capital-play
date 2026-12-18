@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sky Surge 3D — Mobile Edition</title>
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <div class="phone-outer">
+    <div id="skyWrap" class="phone-frame">
+      <!-- Top Mobile HUD -->
+      <header class="top-bar">
+        <div class="stat-group">
+          <div class="stat-box">
+            <span>Player</span>
+            <strong id="playerNameTop">Demo Player</strong>
+          </div>
+          <div class="stat-box">
+            <span>Amount</span>
+            <strong id="balVal">1,000</strong>
+          </div>
+          <div class="stat-box">
+            <span>Stake</span>
+            <strong id="activeStakeVal">50</strong>
+          </div>
+        </div>
+
+        <div class="top-right-group">
+          <span class="mode-badge" id="modeBadge">DEMO</span>
+          <button type="button" class="settings-trigger-btn" id="openSettingsBtn" aria-label="Open Settings">
+            <span>⚙️</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Settings Modal -->
+      <div class="settings-backdrop" id="settingsBackdrop"></div>
+      <aside class="settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal-head">
+          <h3 id="settingsTitle">Game Settings</h3>
+          <button type="button" class="mini-btn" id="closeSettingsBtn">Close</button>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Camera Direction</div>
+          <div class="settings-grid-3">
+            <button type="button" class="mini-btn active-opt" id="chaseViewBtn">Chase</button>
+            <button type="button" class="mini-btn" id="sideViewBtn">Side</button>
+            <button type="button" class="mini-btn" id="frontViewBtn">Front</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Environment &amp; Audio</div>
+          <div class="settings-grid-2">
+            <button type="button" class="mini-btn" id="nightToggleBtn">Night Mode</button>
+            <button type="button" class="mini-btn active-opt" id="toggleSoundBtn">Sound: On</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Navigation</div>
+          <div class="settings-grid-2">
+            <a href="dashboard.html" class="mini-btn" id="dashNavBtn">Dashboard</a>
+            <a href="index.html" class="mini-btn" id="homeNavBtn">Home</a>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Round History</div>
+          <div class="history-preview-row" id="historyRow"></div>
+          <div class="log-list" id="logList"></div>
+        </div>
+      </aside>
+
+      <!-- Center Readout Panel -->
+      <div class="center-readout">
+        <div class="mult-num" id="multDisplay">1.00x</div>
+        <div class="status-sub" id="statusText">Select a stake and start the round</div>
+        <div class="payout-live-pill" id="livePayoutPill">Est. Payout: 50 Birr</div>
+      </div>
+
+      <!-- Bottom Stake & Action Controls -->
+      <div class="control-panel">
+        <div class="stake-header">
+          <span>Select Stake (Birr)</span>
+          <div class="nav-links-inline">
+            <a href="dashboard.html" class="quick-nav-link" id="quickDashLink">Dashboard</a>
+            <a href="index.html" class="quick-nav-link" id="quickHomeLink">Home</a>
+          </div>
+        </div>
+        <div class="stake-group">
+          <button type="button" class="stake-chip" data-stake="20">20</button>
+          <button type="button" class="stake-chip active" data-stake="50">50</button>
+          <button type="button" class="stake-chip" data-stake="100">100</button>
+          <button type="button" class="stake-chip" data-stake="200">200</button>
+        </div>
+
+        <button type="button" class="action-btn start-btn" id="mainActionBtn">Start Round (50)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

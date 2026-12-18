@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Plus Game - Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f172a">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header Card -->
+    <header class="header-card">
+      <div class="header-row">
+        <div>
+          <div class="brand-title">
+            <span class="gold-text">CAPITAL</span> <span class="cyan-text">PLUS GAME</span>
+          </div>
+          <div class="page-subtitle">Page 4 · Player Dashboard</div>
+        </div>
+        <div class="header-actions">
+          <a href="page3.html" class="back-page3-btn">← Page 3</a>
+          <button id="signOutBtn" type="button" class="signout-btn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Player Info & Amount Card -->
+    <section class="dashboard-card">
+      <div class="player-meta">
+        <div class="player-label">PLAYER ACCOUNT</div>
+        <h1 id="playerName" class="player-name">Player</h1>
+        <div id="playerEmail" class="player-email"></div>
+      </div>
+
+      <div class="amount-box">
+        <div class="amount-left">
+          <div class="amount-label">Available Amount</div>
+          <div id="availableAmount" class="amount-value">0.00 Birr</div>
+        </div>
+        <div class="coin-icon" aria-hidden="true">
+          <span class="coin-symbol">₿</span>
+        </div>
+      </div>
+
+      <div id="dashAlertBox" class="alert-box hidden" role="alert"></div>
+
+      <!-- Side-by-Side Deposit, Withdraw, Game -->
+      <div class="action-grid">
+        <button id="depositBtn" type="button" class="btn-deposit">Deposit</button>
+        <button id="withdrawBtn" type="button" class="btn-withdraw">Withdraw</button>
+        <button id="gameBtn" type="button" class="btn-game">Game</button>
+      </div>
+    </section>
+
+    <!-- Account Status / Updates Card -->
+    <section class="status-card">
+      <div class="status-title">Account &amp; Request Status</div>
+      <p id="statusSummary" class="status-text">
+        Your balance is 0.00 Birr. Select Deposit to add funds via Telebirr to agent Daniel (0996865665).
+      </p>
+    </section>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then((reg) => console.log('Service Worker registered:', reg.scope))
+        .catch((err) => console.error('Service Worker error:', err));
+    });
+  }
+</script>
+</body>
+</html>

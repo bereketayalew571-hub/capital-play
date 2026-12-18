@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Plus Game - Admin Verification</title>
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f172a">
+</head>
+<body>
+  <div id="adminLockScreen" style="position: fixed; inset: 0; background: #070b14; display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9999;">
+    <form id="adminLoginForm" style="background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 16px; padding: 20px; width: 100%; max-width: 360px; color: #f8fafc;">
+      <div style="font-size: 18px; font-weight: 800; color: #fbbf24; margin-bottom: 6px;">Admin Login</div>
+      <div style="font-size: 13px; color: #cbd5e1; margin-bottom: 14px;">Enter admin password to continue.</div>
+      <input
+        id="adminPasswordInput"
+        type="password"
+        placeholder="Admin Password"
+        autocomplete="current-password"
+        required
+        style="width: 100%; background: #1e293b; border: 1px solid rgba(148, 163, 184, 0.35); color: #f8fafc; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px;"
+      />
+      <div id="adminLoginError" style="color: #ef4444; font-size: 12px; min-height: 18px; margin-bottom: 10px;"></div>
+      <button
+        type="submit"
+        style="width: 100%; border: none; border-radius: 12px; padding: 12px; background: linear-gradient(180deg, #facc15 0%, #f59e0b 100%); color: #0f172a; font-size: 14px; font-weight: 800; cursor: pointer;"
+      >
+        Unlock Admin
+      </button>
+    </form>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- Top Header Card -->
+    <header class="header-card">
+      <div class="header-row">
+        <div>
+          <div class="brand-title">
+            <span class="gold-text">CAPITAL</span> <span class="cyan-text">PLUS GAME</span>
+          </div>
+          <div class="page-subtitle">Admin · Deposit &amp; Withdrawal Verification</div>
+        </div>
+        <a href="dashboard.html" class="back-btn">← Dashboard</a>
+      </div>
+    </header>
+
+    <div id="adminNoticeBox" class="notice-box hidden"></div>
+
+    <!-- Users Overview Card -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <h1 class="panel-title">Registered Players</h1>
+        <button id="refreshAdminBtn" type="button" class="refresh-btn">Refresh</button>
+      </div>
+      <div id="playersList" class="card-list">
+        <div class="empty-state">No registered players found yet.</div>
+      </div>
+    </section>
+
+    <!-- Deposit Requests Card -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <h2 class="panel-title">Deposit Requests (Agent Daniel: 0996865665)</h2>
+      </div>
+      <div id="adminDepositsList" class="card-list">
+        <div class="empty-state">No deposit requests yet.</div>
+      </div>
+    </section>
+
+    <!-- Withdrawal Requests Card -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <h2 class="panel-title">Withdrawal Requests</h2>
+      </div>
+      <div id="adminWithdrawalsList" class="card-list">
+        <div class="empty-state">No withdrawal requests yet.</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/admin.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then((reg) => console.log('Service Worker registered:', reg.scope))
+        .catch((err) => console.error('Service Worker error:', err));
+    });
+  }
+</script>
+</body>
+</html>

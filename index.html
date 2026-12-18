@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Plus Game - Page 1</title>
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f172a">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header Card -->
+    <header class="header-card">
+      <div class="brand-title">
+        <span class="gold-text">CAPITAL</span> <span class="cyan-text">PLUS GAME</span>
+      </div>
+      <div class="page-subtitle">Page 1 · Entry &amp; Live Preview</div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <section class="hero-section">
+      <h1 class="hero-heading">
+        A Game Where You Can<br />
+        <span class="gold-highlight">Make Money</span>
+      </h1>
+      <p class="hero-description">
+        Cash out at the right moment before the flight ends to build your payout. Watch how the live flight looks below, then choose <strong>DEMO</strong> or <strong>REAL MAKE MONEY</strong>.
+      </p>
+    </section>
+
+    <!-- Live Flight Preview Card -->
+    <section class="preview-wrapper">
+      <h2 class="preview-title">How the Game Looks in Action</h2>
+      <div class="preview-pill">Live Flight Preview</div>
+
+      <div class="flight-screen">
+        <div class="flight-top-overlay">
+          <span class="sky-badge">SKY SURGE 3D · LIVE DEMO</span>
+          <span id="liveMultiplier" class="multiplier-readout">3.69x</span>
+        </div>
+        <canvas id="flightCanvas" width="400" height="190"></canvas>
+      </div>
+    </section>
+
+    <!-- Stacked Action Buttons -->
+    <div class="cta-stack">
+      <button id="demoBtn" type="button" class="btn-demo">
+        <span class="btn-title">DEMO</span>
+        <span class="btn-sub">Learn how making money works &amp; pick your Demo Amount</span>
+      </button>
+
+      <button id="realMoneyBtn" type="button" class="btn-real">
+        <span class="btn-title">REAL MAKE MONEY</span>
+        <span class="btn-sub">Continue to the real money flow &amp; next stage</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Demo Modal -->
+  <div id="demoModal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <h3 class="modal-heading">Demo Mode</h3>
+      <p class="modal-text">
+        Pick your Demo Amount and test how cashing out before the flight flies away builds your payout.
+      </p>
+
+      <div class="demo-chips">
+        <button type="button" class="chip active" data-amount="100">100 Birr</button>
+        <button type="button" class="chip" data-amount="500">500 Birr</button>
+        <button type="button" class="chip" data-amount="1000">1,000 Birr</button>
+      </div>
+
+      <div class="demo-custom-row">
+        <label for="customDemoAmount" class="demo-custom-label">Or Enter Demo Amount (Birr)</label>
+        <input
+          id="customDemoAmount"
+          type="number"
+          class="demo-custom-input"
+          min="1"
+          step="1"
+          value="100"
+          placeholder="Enter amount"
+        />
+      </div>
+
+      <div class="demo-result-box">
+        <div class="demo-result-label">Example Payout at 3.69x</div>
+        <div id="demoPayoutVal" class="demo-result-value">369.00 Birr</div>
+      </div>
+
+      <button id="enterDemoGameBtn" type="button" class="btn-modal-enter">Play Demo in Game</button>
+      <button id="closeDemoBtn" type="button" class="btn-modal-close">Close Demo</button>
+    </div>
+  </div>
+
+  <script src="js/index.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then((reg) => console.log('Service Worker registered:', reg.scope))
+        .catch((err) => console.error('Service Worker error:', err));
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Plus Game - Page 2</title>
+  <link rel="stylesheet" href="css/page2.css" />
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f172a">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header Card -->
+    <header class="header-card">
+      <div class="header-row">
+        <div>
+          <div class="brand-title">
+            <span class="gold-text">CAPITAL</span> <span class="cyan-text">PLUS GAME</span>
+          </div>
+          <div class="page-subtitle">Page 2 · Brand Story &amp; Entry</div>
+        </div>
+        <a href="index.html" class="back-btn">← Page 1</a>
+      </div>
+    </header>
+
+    <!-- Brand Story Hero -->
+    <section class="story-hero">
+      <h1 class="story-heading">
+        Built for Clear Play &amp;<br />
+        <span class="gold-highlight">Direct Payouts</span>
+      </h1>
+      <p class="story-description">
+        Capital Plus Game gives you a transparent way to manage your balance, deposit directly via Telebirr through our official agent, and withdraw your earnings smoothly.
+      </p>
+    </section>
+
+    <!-- How It Works Card -->
+    <section class="info-card">
+      <div class="info-pill">How the Real Money Flow Works</div>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Sign In or Create Account</div>
+            <div class="step-text">Enter your name, email, and password to open your player dashboard.</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Deposit via Official Agent Daniel</div>
+            <div class="step-text">New accounts start at 0.00 Birr. Send via Telebirr to <strong>0996865665 (Daniel)</strong> and upload your receipt photo.</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Play &amp; Withdraw</div>
+            <div class="step-text">Once approved by admin, your balance updates so you can play live rounds or withdraw to Telebirr.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Entry Buttons -->
+    <div class="entry-buttons">
+      <button id="signInBtn" type="button" class="btn-signin">
+        <span class="btn-title">SIGN IN</span>
+        <span class="btn-sub">Access your existing player account</span>
+      </button>
+
+      <button id="createAccountBtn" type="button" class="btn-create">
+        <span class="btn-title">CREATE ACCOUNT</span>
+        <span class="btn-sub">Register now &amp; open your dashboard</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/page2.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then((reg) => console.log('Service Worker registered:', reg.scope))
+        .catch((err) => console.error('Service Worker error:', err));
+    });
+  }
+</script>
+</body>
+</html>
